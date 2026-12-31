@@ -4,7 +4,8 @@
 
 An ESP32 reads an MQ-2 module and an infrared sensor, controls three outputs locally and sends JSON over USB. A Windows Python publisher forwards physical readings to Mosquitto. Node-RED displays the readings and security events while a separate Ubuntu service stores telemetry in Mobius oneM2M.
 
-![Fire dashboard showing an MQ-2 reading of 56 ADC, actuator commands and a one-hour trend](docs/fire.webp)
+![Fire dashboard showing an MQ-2 reading of 56 ADC, actuator commands and a one-hour trend](docs/fire.webp)   
+<img width="1280" height="441" alt="image" src="https://github.com/user-attachments/assets/61b3143a-1f54-4908-b6ff-b10c2f74e475" />
 
 > **Classroom prototype.** The ADC threshold is illustrative and uncalibrated. The dashboard reports commands, with no actuator feedback. Never rely on this project for life safety. Use the software test cases for warning scenarios. Keep the servo unloaded and do not use flames, smoke or released gas.
 

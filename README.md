@@ -1,6 +1,6 @@
 # Smart Indoor Fire & Safety Warning System
 
-**UniKL MIIT · IoT Application Security · Group 3**
+**UniKL MIIT · IoT Application Security · Group 1**
 
 An ESP32 reads an MQ-2 module and an infrared sensor, controls three outputs locally and sends JSON over USB. A Windows Python publisher forwards physical readings to Mosquitto. Node-RED displays the readings and security events while a separate Ubuntu service stores telemetry in Mobius oneM2M.
 

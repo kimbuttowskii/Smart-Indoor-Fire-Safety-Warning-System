@@ -1,0 +1,13 @@
+{
+  "m2m:ae": {"rn":"fire-safety-esp32","api":"Nfire-safety-esp32","rr":false,"srv":["2a"]},
+  "m2m:acp": {
+    "rn":"fireSafetyACP",
+    "pv":{"acr":[
+      {"acor":["Cfire-safety-esp32"],"acop":63},
+      {"acor":["Cbridge"],"acop":1},
+      {"acor":["Cdashboard"],"acop":2}
+    ]},
+    "pvs":{"acr":[{"acor":["Cfire-safety-esp32"],"acop":63}]}
+  },
+  "m2m:cnt":{"rn":"telemetry","acpi":["/Mobius/fire-safety-esp32/fireSafetyACP"]}
+}

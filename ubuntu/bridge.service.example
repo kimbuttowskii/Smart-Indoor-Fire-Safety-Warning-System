@@ -1,0 +1,20 @@
+[Unit]
+Description=Group 3 MQTT to Mobius bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=bridge
+Group=bridge
+WorkingDirectory=/opt/bridge
+EnvironmentFile=/etc/fire-safety-bridge.env
+ExecStart=/opt/bridge/venv/bin/python /opt/bridge/bridge.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

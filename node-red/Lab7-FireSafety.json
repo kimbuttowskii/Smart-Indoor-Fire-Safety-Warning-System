@@ -1,0 +1,2025 @@
+[
+  {
+    "id": "f6f2187d.f17ca8",
+    "type": "tab",
+    "label": "Lab 7 - Security Monitoring",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "1d5c2055086813d2",
+    "type": "tab",
+    "label": "Flow 1",
+    "disabled": false,
+    "info": "",
+    "env": []
+  },
+  {
+    "id": "6fb4a681e7d5265a",
+    "type": "tls-config",
+    "name": "Group 3 Dashboard mTLS",
+    "cert": "/pki/dashboard.crt",
+    "key": "/pki/dashboard.key",
+    "ca": "/pki/ca.crt",
+    "certname": "",
+    "keyname": "",
+    "caname": "",
+    "servername": "gw.grp3.lab",
+    "verifyservercert": true,
+    "alpnprotocol": ""
+  },
+  {
+    "id": "f405e53cb8b6b4af",
+    "type": "mqtt-broker",
+    "name": "Group 3 Secure MQTT",
+    "broker": "gw.grp3.lab",
+    "port": "8883",
+    "tls": "6fb4a681e7d5265a",
+    "clientid": "lab7-nodered-dashboard",
+    "autoConnect": true,
+    "usetls": true,
+    "protocolVersion": 4,
+    "keepalive": 60,
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willRetain": "false",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "e3903e7d900c8e58",
+    "type": "ui-base",
+    "name": "My Dashboard",
+    "path": "/dashboard",
+    "appIcon": "",
+    "includeClientData": true,
+    "acceptsClientConfig": [
+      "ui-notification",
+      "ui-control"
+    ],
+    "showPathInSidebar": false,
+    "headerContent": "page",
+    "navigationStyle": "default",
+    "titleBarStyle": "default",
+    "showReconnectNotification": true,
+    "notificationDisplayTime": 1,
+    "showDisconnectNotification": true,
+    "allowInstall": false,
+    "allowDebugView": true
+  },
+  {
+    "id": "29808a4d538c41c7",
+    "type": "ui-theme",
+    "name": "Default Theme",
+    "colors": {
+      "surface": "#fcfcfd",
+      "primary": "#0d74ce",
+      "bgPage": "#f9f9fb",
+      "groupBg": "#ffffff",
+      "groupOutline": "#d9d9e0"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "fbf71b1543ed90d5",
+    "type": "ui-group",
+    "name": "Security Summary",
+    "page": "ac31000000000002",
+    "width": 12,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "604f56517633428f",
+    "type": "ui-theme",
+    "name": "Group 3 • Security",
+    "colors": {
+      "surface": "#132337",
+      "primary": "#36cbb1",
+      "bgPage": "#08131f",
+      "groupBg": "#132337",
+      "groupOutline": "#2c4359"
+    },
+    "sizes": {
+      "pagePadding": "18px",
+      "groupGap": "14px",
+      "groupBorderRadius": "8px",
+      "widgetGap": "8px",
+      "density": "default"
+    }
+  },
+  {
+    "id": "f7cb3de6dd654634",
+    "type": "ui-group",
+    "name": "Overview",
+    "page": "ac31000000000002",
+    "width": 12,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "f751f00cf622495c",
+    "type": "ui-group",
+    "name": "Live Security Monitoring",
+    "page": "ac31000000000002",
+    "width": 6,
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "efad706746ef49f7",
+    "type": "ui-group",
+    "name": "Synthetic Test Monitoring",
+    "page": "ac31000000000002",
+    "width": 6,
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "6361ac26060747f3",
+    "type": "ui-group",
+    "name": "Recent Events",
+    "page": "ac31000000000002",
+    "width": 12,
+    "height": 1,
+    "order": 5,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default"
+  },
+  {
+    "id": "84b1ba31a6a1141a",
+    "type": "ui-theme",
+    "name": "Group 3 • Fire safety",
+    "colors": {
+      "surface": "#132337",
+      "primary": "#36cbb1",
+      "bgPage": "#08131f",
+      "groupBg": "#132337",
+      "groupOutline": "#2c4359"
+    },
+    "sizes": {
+      "density": "default",
+      "pagePadding": "12px",
+      "groupGap": "12px",
+      "groupBorderRadius": "4px",
+      "widgetGap": "12px"
+    }
+  },
+  {
+    "id": "e0a4972607f6e899",
+    "type": "global-config",
+    "env": []
+  },
+  {
+    "id": "843d8ff202ae44a4",
+    "type": "ui-page",
+    "name": "Fire safety",
+    "ui": "e3903e7d900c8e58",
+    "path": "/page1",
+    "icon": "home",
+    "layout": "grid",
+    "theme": "84b1ba31a6a1141a",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 1,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "9e779bc4edeac9b6",
+    "type": "ui-group",
+    "name": "Sensors Monitoring",
+    "page": "843d8ff202ae44a4",
+    "width": 6,
+    "height": 1,
+    "order": 2,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "ce06377a59928d07",
+    "type": "ui-group",
+    "name": "ESP32 • Physical readings only",
+    "page": "843d8ff202ae44a4",
+    "width": 12,
+    "height": 1,
+    "order": 1,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "e0ccdeee6dc8864f",
+    "type": "ui-group",
+    "name": "Actuator commands",
+    "page": "843d8ff202ae44a4",
+    "width": 6,
+    "height": 1,
+    "order": 3,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "9e84f8589626723b",
+    "type": "ui-group",
+    "name": "Gas Trend Graph",
+    "page": "843d8ff202ae44a4",
+    "width": 12,
+    "height": 1,
+    "order": 4,
+    "showTitle": true,
+    "className": "",
+    "visible": "true",
+    "disabled": "false",
+    "groupType": "default",
+    "keepLoaded": false,
+    "tab": ""
+  },
+  {
+    "id": "a9816feaf67fea72",
+    "type": "mqtt in",
+    "z": "f6f2187d.f17ca8",
+    "name": "Gateway Security Events",
+    "topic": "secmon/+/events",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "f405e53cb8b6b4af",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 370,
+    "y": 80,
+    "wires": [
+      [
+        "62de79a0f354f4cd",
+        "608ac60f94bd9b87"
+      ]
+    ]
+  },
+  {
+    "id": "62de79a0f354f4cd",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Gateway Raw Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 680,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "608ac60f94bd9b87",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Normalise Security Events",
+    "func": "const event = msg.payload;\n\nif (!event || typeof event !== \"object\" ||\n    Array.isArray(event) || !event.type) {\n    node.warn(\"Invalid security event\");\n    return null;\n}\n\nconst rules = {\n    mqtt_connect: {\n        severity: \"info\",\n        category: \"MQTT Authentication\",\n        alert: false\n    },\n    mqtt_tls_fail: {\n        severity: \"high\",\n        category: \"TLS Authentication Failure\",\n        alert: true\n    },\n    mqtt_acl_deny: {\n        severity: \"high\",\n        category: \"Access Control Violation\",\n        alert: true\n    },\n    ssh_fail: {\n        severity: \"medium\",\n        category: \"SSH Authentication Failure\",\n        alert: true\n    },\n    ssh_invalid_user: {\n        severity: \"medium\",\n        category: \"Invalid SSH User\",\n        alert: true\n    },\n    ssh_login: {\n        severity: \"info\",\n        category: \"SSH Authentication\",\n        alert: false\n    },\n    fw_block: {\n        severity: \"low\",\n        category: \"Firewall Block\",\n        alert: false\n    },\n    f2b_ban: {\n        severity: \"high\",\n        category: \"Intrusion Prevention\",\n        alert: true\n    }\n};\n\nfor(const key of ['mqtt_auth_fail','mqtt_auth_failure','mqtt_connect_fail']){\n    rules[key]={severity:'high',category:'MQTT authentication failure',alert:true};\n}\nconst rule = rules[event.type] || {\n    severity: \"unknown\",\n    category: \"Unclassified Event\",\n    alert: false\n};\n\n// Extract the authenticated username from the observed Mosquitto log format.\nconst identity=event.type==='mqtt_connect' ? String(event.raw||'').match(/, u'([A-Za-z0-9_.-]{1,80})'\\)\\.?$/) : null;\nmsg.payload = {\n    device: identity ? identity[1] : 'unknown',\n    timestamp: event.ts || new Date().toISOString(),\n    host: event.host || \"unknown\",\n    source: event.source || \"unknown\",\n    type: event.type,\n    ip: event.ip || \"unknown\",\n    severity: rule.severity,\n    category: rule.category,\n    alert: rule.alert,\n    test: event.test === true,\n    raw: event.raw || \"\"\n};\n\nnode.status({\n    fill: rule.alert ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: event.type + \" | \" + rule.severity\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 140,
+    "wires": [
+      [
+        "2b03c778e9d13b0d",
+        "6e94d725d7a9ea17",
+        "9f2d289c22a6178d"
+      ]
+    ]
+  },
+  {
+    "id": "2b03c778e9d13b0d",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Normalised Security Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "062824e79bbc7777",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Test MQTT ACL Denial",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"host\":\"lab7-test\",\"source\":\"mosquitto\",\"type\":\"mqtt_acl_deny\",\"ip\":\"192.0.2.10\",\"raw\":\"SIMULATED TEST - Denied PUBLISH from sensor01\",\"test\":true}",
+    "payloadType": "json",
+    "x": 120,
+    "y": 140,
+    "wires": [
+      [
+        "608ac60f94bd9b87"
+      ]
+    ]
+  },
+  {
+    "id": "fdd6cf20e27635e2",
+    "type": "tail",
+    "z": "f6f2187d.f17ca8",
+    "name": "oneM2M Security Logs",
+    "filetype": "text",
+    "split": "[\\r]{0,1}\\n",
+    "filename": "/logs/nginx/onem2m.json",
+    "inputs": 0,
+    "x": 120,
+    "y": 260,
+    "wires": [
+      [
+        "33ab289159082388"
+      ]
+    ]
+  },
+  {
+    "id": "33ab289159082388",
+    "type": "json",
+    "z": "f6f2187d.f17ca8",
+    "name": "Parse oneM2M JSON",
+    "property": "payload",
+    "action": "obj",
+    "pretty": false,
+    "x": 360,
+    "y": 260,
+    "wires": [
+      [
+        "adffae851a145ae0",
+        "301cad6deea3064d"
+      ]
+    ]
+  },
+  {
+    "id": "adffae851a145ae0",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "oneM2M Raw Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 640,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "301cad6deea3064d",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Classify oneM2M Security Events",
+    "func": "const event = msg.payload;\n\nif (!event || typeof event !== \"object\" ||\n    Array.isArray(event)) {\n    node.warn(\"Invalid oneM2M event\");\n    return null;\n}\n\nfunction clean(value) {\n    if (value === undefined ||\n        value === null ||\n        value === \"-\") {\n        return \"\";\n    }\n\n    return String(value).trim();\n}\n\nconst method = clean(event.method).toUpperCase();\nconst status = Number(event.status);\nconst rsc = clean(event.rsc);\nconst originator = clean(event.originator);\nconst mapped = clean(event.mapped_originator);\nconst tls = clean(event.tls_verify);\n\nlet type = \"cse_normal\";\nlet severity = \"info\";\nlet category = \"Normal oneM2M Access\";\nlet alert = false;\n\n// Rule 1: Missing client certificate\nif (tls === \"NONE\") {\n\n    type = \"tls_no_client_cert\";\n    severity = \"high\";\n    category = \"Missing Client Certificate\";\n    alert = true;\n\n}\n\n// Rule 2: TLS certificate verification failure\nelse if (tls && tls !== \"SUCCESS\") {\n\n    type = \"tls_verify_fail\";\n    severity = \"high\";\n    category = \"TLS Verification Failure\";\n    alert = true;\n\n}\n\n// Rule 3: Certificate identity mismatch\nelse if (originator && mapped &&\n         originator !== mapped) {\n\n    type = \"cse_origin_mismatch\";\n    severity = \"high\";\n    category = \"Originator Identity Mismatch\";\n    alert = true;\n\n}\n\n// Rule 4: oneM2M access control denial\nelse if (rsc === \"4103\") {\n\n    type = \"cse_denied4103\";\n    severity = \"high\";\n    category = \"oneM2M Access Control Denial\";\n    alert = true;\n\n}\n\n// Rule 5: Other unauthorized access\nelse if (status === 401 || status === 403) {\n\n    type = \"cse_access_denied\";\n    severity = \"high\";\n    category = \"Unauthorized Resource Access\";\n    alert = true;\n\n}\n\n// Rule 6: Resource deletion attempt\nelse if (method === \"DELETE\") {\n\n    type = \"cse_delete\";\n    severity = \"high\";\n    category = \"Resource Deletion Attempt\";\n    alert = true;\n\n}\n\n// Rule 7: Other unsuccessful requests\nelse if (status >= 400) {\n\n    type = \"cse_request_error\";\n    severity = \"medium\";\n    category = \"oneM2M Request Error\";\n\n}\n\n// Normalise output\nmsg.payload = {\n    timestamp: event.timestamp ||\n               new Date().toISOString(),\n    host: \"gw.grp3.lab\",\n    source: \"onem2m\",\n    type: type,\n    ip: clean(event.source_ip) || \"unknown\",\n    severity: severity,\n    category: category,\n    alert: alert,\n    method: method,\n    uri: clean(event.uri),\n    status: status,\n    rsc: rsc,\n    originator: originator,\n    mapped_originator: mapped,\n    tls_verify: tls,\n    client_dn: clean(event.client_dn),\n    request_id: clean(event.request_id),\n    request_time: clean(event.request_time),\n    test: event.test === true,\n    raw: JSON.stringify(event)\n};\n\nnode.status({\n    fill: alert ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: type + \" | \" + severity\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 320,
+    "wires": [
+      [
+        "230ae13aca63d89f",
+        "9f2d289c22a6178d"
+      ]
+    ]
+  },
+  {
+    "id": "230ae13aca63d89f",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Classified oneM2M Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "102642c30edd79e6",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Process oneM2M Notifications",
+    "func": "const body = msg.payload || {};\nconst signal = body[\"m2m:sgn\"];\n\nconst requestId =\n    msg.req.headers[\"x-m2m-ri\"] || \"\";\n\nmsg.headers = {\n    \"X-M2M-RSC\": \"2000\",\n    \"X-M2M-RI\": requestId\n};\n\nmsg.statusCode = 200;\nmsg.payload = \"\";\n\nif (!signal || typeof signal !== \"object\") {\n    msg.statusCode = 400;\n    msg.headers[\"X-M2M-RSC\"] = \"4000\";\n    return [msg, null];\n}\n\nconst event = {\n    timestamp: new Date().toISOString(),\n    host: \"gw.grp3.lab\",\n    source: \"onem2m_notification\",\n    type: \"cse_notification\",\n    severity: \"info\",\n    category: \"oneM2M Notification\",\n    alert: false,\n    test: [\n    \"LAB7-C7-VERIFY\",\n    \"LAB7-C7-ACP-TEST\",\n    \"LAB7-C7-RI-TEST\",\n    \"LAB7-WINDOWS-VERIFY\"\n].includes(String(requestId)),\n    subscription: signal.sur || \"\",\n    request_id: requestId,\n    verification: signal.vrq === true,\n    event_type: signal.nev ?\n        signal.nev.net : null,\n    representation: signal.nev ?\n        signal.nev.rep : null,\n    raw: JSON.stringify(body)\n};\n\nif (signal.vrq === true) {\n    event.type = \"cse_subscription_verify\";\n    event.category = \"Subscription Verification\";\n}\n\nelse if (signal.nev) {\n\n    const net = Number(signal.nev.net);\n    const subscription = event.subscription;\n\nconst knownAcpSubscriptions = [\n    \"23-2026121616153173200fug000\",\n    \"sub-lab7-acp\"\n];\n\nconst subscriptionRef = String(subscription);\n\nconst isAcpSubscription =\n    knownAcpSubscriptions.some(id =>\n        subscriptionRef.split(\"/\").includes(id)\n    );\n\nif (isAcpSubscription &&\n    (net === 1 || net === 2)) {\n\n        event.type = net === 1 ?\n            \"cse_acp_update\" :\n            \"cse_acp_delete\";\n\n        event.severity = \"critical\";\n        event.category =\n            \"Access Control Policy Modification\";\n\n        event.alert = true;\n    }\n}\n\nnode.status({\n    fill: event.alert ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: event.type + \" | \" + event.severity\n});\n\nreturn [\n    msg,\n    { payload: event }\n];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 620,
+    "wires": [
+      [
+        "60b39228bc89987e"
+      ],
+      [
+        "0e6495ec2e8135a3",
+        "9f2d289c22a6178d"
+      ]
+    ]
+  },
+  {
+    "id": "8f0ba18ef70a9c9a",
+    "type": "http in",
+    "z": "f6f2187d.f17ca8",
+    "name": "oneM2M Notification Receiver",
+    "url": "/onem2m/notify",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 120,
+    "y": 620,
+    "wires": [
+      [
+        "102642c30edd79e6"
+      ]
+    ]
+  },
+  {
+    "id": "60b39228bc89987e",
+    "type": "http response",
+    "z": "f6f2187d.f17ca8",
+    "name": "Acknowledge Mobius",
+    "statusCode": "",
+    "headers": {},
+    "x": 700,
+    "y": 640,
+    "wires": []
+  },
+  {
+    "id": "0e6495ec2e8135a3",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "oneM2M Notification Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 720,
+    "y": 600,
+    "wires": []
+  },
+  {
+    "id": "3dcb5cd56d9a1076",
+    "type": "mqtt in",
+    "z": "f6f2187d.f17ca8",
+    "name": "IoT Device Telemetry",
+    "topic": "campus/+/telemetry",
+    "qos": "1",
+    "datatype": "json",
+    "broker": "f405e53cb8b6b4af",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 280,
+    "y": 820,
+    "wires": [
+      [
+        "22c8679430d1c2b0",
+        "6a5245afd8c8a8b7"
+      ]
+    ]
+  },
+  {
+    "id": "22c8679430d1c2b0",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Raw IoT Telemetry",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 510,
+    "y": 820,
+    "wires": []
+  },
+  {
+    "id": "6a5245afd8c8a8b7",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Normalise IoT Telemetry",
+    "func": "// Physical v2.0 and local Inject tests share validation, never evidence lanes.\n// Only a trusted Node-RED Inject can set msg.test. MQTT payload flags cannot opt out.\nif (msg.topic === \"campus/fire-safety-esp32/telemetry\") {\n    const p = msg.payload || {};\n    const test = msg.test === true;\n    const issues = [];\n    if (p.device !== 'fire-safety-esp32') issues.push('device mismatch');\n    if (p.mode !== (test ? 'DEMONSTRATION' : 'PHYSICAL') || p.test !== test)\n        issues.push('mode or test flag mismatch');\n    if (msg.retain === true) issues.push('retained frame');\n    for (const k of ['sequence','uptimeMs'])\n        if (!Number.isInteger(p[k]) || p[k]<0 || p[k]>4294967295) issues.push(k);\n    if (!Number.isInteger(p.gasValue) || p.gasValue<0 || p.gasValue>4095) issues.push('ADC range');\n    if (p.threshold !== 1000) issues.push('threshold');\n    const gas = p.gasValue >= 1000, ir = p.flameDetected === true;\n    const status = ['NORMAL','GAS WARNING','INFRARED WARNING','COMBINED WARNING'][Number(gas)+2*Number(ir)];\n    if (p.gasDetected!==gas || p.flameDetected!==ir || p.ledState!==(gas||ir) ||\n        p.buzzerState!==(gas||ir) || p.servoState!==ir || p.status!==status) issues.push('inconsistent flags');\n    const valid = !issues.length;\n    const e = {device:'fire-safety-esp32', profile:'fire', timestamp:new Date().toISOString(),\n      source:'iot_telemetry', host:'gw.grp3.lab', topic:msg.topic, test, valid,\n      type:valid?'telemetry_received':'telemetry_invalid', alert:!valid,\n      severity:valid?'info':'high',category:valid?'Fire telemetry':'Invalid fire telemetry',\n      issues, raw:JSON.stringify(p).slice(0,1024)};\n    if (valid) {\n        for (const k of ['mode','sequence','uptimeMs','gasValue','threshold','gasDetected','flameDetected','ledState','buzzerState','servoState','status']) e[k]=p[k];\n        e.safety_warning = gas || ir;\n    }\n    msg.payload=e;\n    node.status({fill:valid?'green':'red',shape:'dot',text:valid?p.mode:issues.join(', ')});\n    return msg;\n}\nconst data = msg.payload;\nconst topic = String(msg.topic || \"\");\nconst parts = topic.split(\"/\");\n\n// Validate MQTT topic structure\nif (\n    parts.length !== 3 ||\n    parts[0] !== \"campus\" ||\n    parts[2] !== \"telemetry\" ||\n    !parts[1]\n) {\n    node.warn(\"Invalid telemetry topic: \" + topic);\n    return null;\n}\n\n// Validate payload structure\nif (\n    !data ||\n    typeof data !== \"object\" ||\n    Array.isArray(data)\n) {\n    node.warn(\"Invalid telemetry payload\");\n    return null;\n}\n\n// Extract device identity from MQTT topic\nconst device = parts[1];\n\n// Validate numeric sensor readings\nconst temperature =\n    typeof data.temp === \"number\" &&\n        Number.isFinite(data.temp)\n        ? data.temp\n        : null;\n\nconst humidity =\n    typeof data.hum === \"number\" &&\n        Number.isFinite(data.hum)\n        ? data.hum\n        : null;\n\nconst valid =\n    temperature !== null &&\n    humidity !== null;\n\n// Construct normalised telemetry\nmsg.payload = {\n    timestamp: new Date().toISOString(),\n    host: \"gw.grp3.lab\",\n    source: \"iot_telemetry\",\n    type: valid\n        ? \"telemetry_received\"\n        : \"telemetry_invalid\",\n    device: device,\n    topic: topic,\n    temperature: temperature,\n    humidity: humidity,\n    valid: valid,\n    severity: valid ? \"info\" : \"medium\",\n    category: valid\n        ? \"IoT Telemetry\"\n        : \"Invalid Sensor Data\",\n    alert: !valid,\n    test: msg.test === true,\n    raw: JSON.stringify(data)\n};\n\nnode.status({\n    fill: valid ? \"green\" : \"red\",\n    shape: \"dot\",\n    text: device + \" | \" +\n        (valid ? \"valid\" : \"invalid\")\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 760,
+    "wires": [
+      [
+        "8eb23eda78f177d8",
+        "c73212ccc10230d1"
+      ]
+    ]
+  },
+  {
+    "id": "8eb23eda78f177d8",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Normalised IoT Telemetry",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 670,
+    "y": 780,
+    "wires": []
+  },
+  {
+    "id": "c73212ccc10230d1",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Monitor IoT Device Identity",
+    "func": "const event = msg.payload;\n\nif (!event || !event.device) {\n    return null;\n}\n\n// Known telemetry devices\nconst knownDevices = [\n    \"sensor01\",\n    \"sensor02\",\n    \"fire-safety-esp32\"\n];\n\nconst device = String(event.device);\nconst known = knownDevices.includes(device);\nconst isTest = event.test === true;\n\n// Separate live and synthetic device inventories\nconst contextKey = isTest\n    ? \"testDeviceInventory\"\n    : \"deviceInventory\";\n\nlet inventory = context.get(contextKey) || {};\n\nconst now = new Date().toISOString();\n\n// Track recognised devices\nif (known) {\n    const previous = inventory[device] || {\n        first_seen: now,\n        message_count: 0\n    };\n\n    inventory[device] = {\n        first_seen: previous.first_seen,\n        last_seen: now,\n        message_count: previous.message_count + 1,\n        temperature: event.temperature,\n        humidity: event.humidity,\n        gasValue: event.gasValue, status: event.status\n    };\n\n    context.set(contextKey, inventory);\n}\n\n// Preserve existing validation results\nevent.known_device = known;\nevent.first_seen = known\n    ? inventory[device].first_seen\n    : now;\n\nevent.last_seen = now;\n\nevent.message_count = known\n    ? inventory[device].message_count\n    : 1;\n\nevent.active_devices_observed =\n    Object.keys(inventory).length;\n\n// Detect unexpected device identities\nif (!known) {\n    event.type = \"iot_unknown_device\";\n    event.severity = \"high\";\n    event.category = \"Unknown IoT Device\";\n    event.alert = true;\n}\n\nmsg.payload = event;\n\nnode.status({\n    fill: !known ? \"red\" :\n        event.valid ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: device + \" | \" +\n        (known ? \"known\" : \"unknown\")\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 680,
+    "y": 740,
+    "wires": [
+      [
+        "ce556c2e7ff34370",
+        "0fde8f6e18552601"
+      ]
+    ]
+  },
+  {
+    "id": "ce556c2e7ff34370",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "IoT Device Identity Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 950,
+    "y": 740,
+    "wires": []
+  },
+  {
+    "id": "58ca517976014df6",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Test Unknown IoT Device",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "campus/unknown01/telemetry",
+    "payload": "{\"temp\":28.5,\"hum\":62}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 900,
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ]
+  },
+  {
+    "id": "0fde8f6e18552601",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Monitor IoT Publishing Rate",
+    "func": "const event = msg.payload;\n\nif (!event || !event.device) {\n    return null;\n}\n\n// Monitoring configuration\nconst WINDOW_MS = 60000;\nconst WARNING_THRESHOLD = 10;\nconst ALERT_THRESHOLD = 20;\n\nconst device = String(event.device);\nconst isTest = event.test === true;\nconst now = Date.now();\n\n// Only track registered devices.\n// Preserve existing unknown-device alerts.\nif (event.known_device !== true) {\n    return msg;\n}\n\n// Keep test traffic separate from live traffic\nconst contextKey = isTest\n    ? \"testPublishingRates\"\n    : \"publishingRates\";\n\nlet rates = context.get(contextKey) || {};\n\nlet state = rates[device] || {\n    timestamps: [],\n    alert_active: false\n};\n\n// Remove timestamps outside the rolling window\nstate.timestamps = state.timestamps.filter(\n    ts => now - ts < WINDOW_MS\n);\n\n// Reset alert when the previous burst has ended\nif (state.timestamps.length <= ALERT_THRESHOLD) {\n    state.alert_active = false;\n}\n\n// Count the current message\nstate.timestamps.push(now);\n\nconst count = state.timestamps.length;\n\n// Enrich the telemetry event\nevent.messages_last_60s = count;\nevent.rate_threshold = ALERT_THRESHOLD;\nevent.monitoring_window_seconds = 60;\nevent.rate_status = \"normal\";\n\nif (count > ALERT_THRESHOLD) {\n\n    event.rate_status = \"excessive\";\n\n    // Generate one new rate alert per burst\n    if (!state.alert_active) {\n\n        // Preserve an existing validation alert\n        if (!event.alert) {\n            event.type = \"iot_rate_anomaly\";\n            event.severity = \"high\";\n            event.category =\n                \"Excessive IoT Publishing Rate\";\n        }\n\n        event.alert = true;\n        event.rate_alert = true;\n\n        state.alert_active = true;\n    }\n    else {\n        event.rate_alert = false;\n    }\n\n}\nelse if (count > WARNING_THRESHOLD) {\n\n    event.rate_status = \"elevated\";\n    event.rate_alert = false;\n\n}\nelse {\n\n    event.rate_alert = false;\n}\n\n// Save monitoring state\nrates[device] = state;\ncontext.set(contextKey, rates);\n\nmsg.payload = event;\n\nnode.status({\n    fill: count > ALERT_THRESHOLD\n        ? \"red\"\n        : count > WARNING_THRESHOLD\n            ? \"yellow\"\n            : \"green\",\n    shape: \"dot\",\n    text: device + \" | \" +\n        count + \" msg/60s\"\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 900,
+    "wires": [
+      [
+        "36e7680e3dde7e1c",
+        "d7c0aaa3fccb8701"
+      ]
+    ]
+  },
+  {
+    "id": "36e7680e3dde7e1c",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "IoT Publishing Rate Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "abd56191b9ff0743",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Test Excessive Publishing",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "campus/sensor01/telemetry",
+    "payload": "{\"temp\":28.5,\"hum\":62}",
+    "payloadType": "json",
+    "x": 130,
+    "y": 700,
+    "wires": [
+      [
+        "e6178f94e5818d2a"
+      ]
+    ]
+  },
+  {
+    "id": "e6178f94e5818d2a",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Generate Test Telemetry Burst",
+    "func": "// Bounded synthetic test inside Node-RED\nconst TEST_COUNT = 25;\n\nconst messages = [];\n\nfor (let i = 0; i < TEST_COUNT; i++) {\n\n    messages.push({\n        topic: \"campus/sensor01/telemetry\",\n\n        payload: {\n            temp: 28.5,\n            hum: 62\n        },\n\n        test: true,\n        test_sequence: i + 1\n    });\n}\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: \"25 synthetic messages generated\"\n});\n\nreturn [messages];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 700,
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ]
+  },
+  {
+    "id": "d7c0aaa3fccb8701",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Detect Sensor Value Anomalies",
+    "func": "if (msg.payload?.profile === 'fire') {\n    // The normaliser validates ADC, booleans, threshold and commanded outputs.\n    const e=msg.payload;\n    e.sensor_anomaly=!e.valid;\n    e.sensor_anomaly_count=e.issues.length;\n    e.sensor_anomaly_details=e.issues;\n    return msg;\n}\nconst event = msg.payload;\n\nif (!event || !event.device) {\n    return null;\n}\n\n// Configurable lab sensor thresholds\nconst TEMP_MIN = -10;\nconst TEMP_MAX = 60;\n\nconst HUM_MIN = 0;\nconst HUM_MAX = 100;\n\n// Preserve existing security events\nif (event.known_device !== true ||\n    event.valid !== true) {\n    return msg;\n}\n\nconst temperature = event.temperature;\nconst humidity = event.humidity;\n\nconst anomalies = [];\n\n// Check temperature limits\nif (temperature < TEMP_MIN ||\n    temperature > TEMP_MAX) {\n\n    anomalies.push({\n        sensor: \"temperature\",\n        value: temperature,\n        minimum: TEMP_MIN,\n        maximum: TEMP_MAX,\n        unit: \"C\"\n    });\n}\n\n// Check humidity limits\nif (humidity < HUM_MIN ||\n    humidity > HUM_MAX) {\n\n    anomalies.push({\n        sensor: \"humidity\",\n        value: humidity,\n        minimum: HUM_MIN,\n        maximum: HUM_MAX,\n        unit: \"%\"\n    });\n}\n\n// Enrich the existing telemetry event\nevent.sensor_anomaly = anomalies.length > 0;\nevent.sensor_anomaly_count = anomalies.length;\nevent.sensor_anomaly_details = anomalies;\n\nif (event.sensor_anomaly) {\n\n    // Preserve earlier alerts, such as rate anomalies\n    if (!event.alert) {\n        event.type = \"iot_sensor_anomaly\";\n        event.severity = \"high\";\n        event.category = \"Implausible Sensor Reading\";\n    }\n\n    event.alert = true;\n}\n\nmsg.payload = event;\n\nnode.status({\n    fill: event.sensor_anomaly\n        ? \"red\"\n        : \"green\",\n\n    shape: \"dot\",\n\n    text: event.device + \" | \" +\n        (event.sensor_anomaly\n            ? \"sensor anomaly\"\n            : \"normal readings\")\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 960,
+    "wires": [
+      [
+        "9bf0cee44db04e0a",
+        "4c18ea275f153070"
+      ]
+    ]
+  },
+  {
+    "id": "9bf0cee44db04e0a",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Sensor Anomaly Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 690,
+    "y": 960,
+    "wires": []
+  },
+  {
+    "id": "c59c33153bab110c",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Test Implausible Temperature",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "campus/sensor01/telemetry",
+    "payload": "{\"temp\":99.9,\"hum\":62}",
+    "payloadType": "json",
+    "x": 140,
+    "y": 760,
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ]
+  },
+  {
+    "id": "4c18ea275f153070",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Detect Statistical Anomalies",
+    "func": "if (msg.resetLiveBaseline === true) {\n    context.set(\"statisticalBaselines\", {});\n    node.status({\n        fill: \"yellow\",\n        shape: \"dot\",\n        text: \"Live baseline reset\"\n    });\n    return null;\n}\n// Manual statistical baseline reset\nif (msg.reset_baseline === \"live\" ||\n    msg.reset_baseline === \"test\") {\n\n    const isTest =\n        msg.reset_baseline === \"test\";\n\n    const contextKey = isTest\n        ? \"testStatisticalBaselines\"\n        : \"statisticalBaselines\";\n\n    context.set(contextKey, {});\n\n    node.status({\n        fill: \"yellow\",\n        shape: \"dot\",\n        text: msg.reset_baseline +\n            \" baseline reset\"\n    });\n\n    msg.payload = {\n        timestamp: new Date().toISOString(),\n        type: \"statistical_baseline_reset\",\n        baseline: msg.reset_baseline,\n        baseline_samples: 0,\n        baseline_ready: false,\n        severity: \"info\",\n        alert: false,\n        test: isTest\n    };\n\n    return msg;\n}\nconst event = msg.payload;\n\nif (!event || !event.device) {\n    return null;\n}\n\n// Statistical detection configuration\nconst MIN_SAMPLES = 20;\nconst Z_THRESHOLD = 3.0;\n\n// Minimum standard deviation for stable sensors\nconst TEMP_STD_FLOOR = 0.2;\nconst HUM_STD_FLOOR = 0.5;\n\n// Exclude invalid or unknown devices\nif (event.known_device !== true ||\n    event.valid !== true) {\n    return msg;\n}\n\n// Do not learn from existing suspicious events\nif (event.alert === true ||\n    event.sensor_anomaly === true ||\n    event.rate_status === \"excessive\") {\n\n    event.statistical_status =\n        \"excluded_from_learning\";\n\n    msg.payload = event;\n    return msg;\n}\n\n// Separate synthetic and live baselines\nconst contextKey = event.test === true\n    ? \"testStatisticalBaselines\"\n    : \"statisticalBaselines\";\n\nlet baselines = context.get(contextKey) || {};\n\nconst device = String(event.device);\n\n// Same reset keys, independent per-device statistics.\nif (event.profile === 'fire') {\n    if (event.safety_warning) {\n        event.statistical_status='excluded_warning';\n        return msg;\n    }\n    const s=baselines[device] || {n:0,mean:0,M2:0};\n    const z=calculateZ(event.gasValue,s,5);\n    const abnormal=z!==null && Math.abs(z)>Z_THRESHOLD;\n    event.baseline_samples_before=s.n;\n    event.gas_z_score=z;\n    event.statistical_anomaly=abnormal;\n    event.statistical_status=abnormal?'anomaly':z===null?'learning':'normal';\n    if (abnormal) {\n        event.type='iot_statistical_anomaly';\n        event.category='Unusual gas ADC reading';\n        event.alert=true;\n        event.severity='high';\n        event.statistical_anomaly_details=[{sensor:'gasValue',mean:s.mean,value:event.gasValue,z_score:z}];\n    } else {\n        baselines[device]=updateStats(s,event.gasValue);\n        context.set(contextKey,baselines);\n    }\n    event.baseline_samples=s.n;\n    event.baseline_ready=s.n>=MIN_SAMPLES;\n    event.gas_mean=s.mean;\n    event.gas_std=standardDeviation(s);\n    node.status({fill:abnormal?'red':'blue',shape:'dot',text:'ADC '+event.statistical_status+' / '+s.n});\n    return msg;\n}\nlet baseline = baselines[device] || {\n    temperature: {\n        n: 0,\n        mean: 0,\n        M2: 0\n    },\n    humidity: {\n        n: 0,\n        mean: 0,\n        M2: 0\n    }\n};\n\n// Welford's online update\nfunction updateStats(stats, value) {\n\n    stats.n += 1;\n\n    const delta = value - stats.mean;\n\n    stats.mean += delta / stats.n;\n\n    const delta2 = value - stats.mean;\n\n    stats.M2 += delta * delta2;\n\n    return stats;\n}\n\n// Calculate sample standard deviation\nfunction standardDeviation(stats) {\n\n    if (stats.n < 2) {\n        return 0;\n    }\n\n    return Math.sqrt(\n        Math.max(0, stats.M2 / (stats.n - 1))\n    );\n}\n\n// Calculate Z-score using previous baseline\nfunction calculateZ(value, stats, floor) {\n\n    if (stats.n < MIN_SAMPLES) {\n        return null;\n    }\n\n    const std = Math.max(\n        standardDeviation(stats),\n        floor\n    );\n\n    return (value - stats.mean) / std;\n}\n\n// Evaluate before learning the new reading\nconst ready =\n    baseline.temperature.n >= MIN_SAMPLES &&\n    baseline.humidity.n >= MIN_SAMPLES;\n\nconst tempZ = calculateZ(\n    event.temperature,\n    baseline.temperature,\n    TEMP_STD_FLOOR\n);\n\nconst humZ = calculateZ(\n    event.humidity,\n    baseline.humidity,\n    HUM_STD_FLOOR\n);\n\nconst anomalies = [];\n\nif (ready) {\n\n    if (Math.abs(tempZ) > Z_THRESHOLD) {\n\n        anomalies.push({\n            sensor: \"temperature\",\n            value: event.temperature,\n            mean: baseline.temperature.mean,\n            z_score: tempZ\n        });\n    }\n\n    if (Math.abs(humZ) > Z_THRESHOLD) {\n\n        anomalies.push({\n            sensor: \"humidity\",\n            value: event.humidity,\n            mean: baseline.humidity.mean,\n            z_score: humZ\n        });\n    }\n}\n\n// Generate statistical anomaly information\nevent.statistical_anomaly =\n    anomalies.length > 0;\n\nevent.statistical_anomaly_details = anomalies;\n\nevent.temperature_z_score = tempZ;\nevent.humidity_z_score = humZ;\nevent.z_score_threshold = Z_THRESHOLD;\n\nevent.baseline_samples_before =\n    baseline.temperature.n;\n\n// Learn only accepted readings\nif (!event.statistical_anomaly) {\n\n    baseline.temperature = updateStats(\n        baseline.temperature,\n        event.temperature\n    );\n\n    baseline.humidity = updateStats(\n        baseline.humidity,\n        event.humidity\n    );\n\n    baselines[device] = baseline;\n\n    context.set(contextKey, baselines);\n}\n\n// Include baseline statistics\nevent.baseline_samples =\n    baseline.temperature.n;\n\nevent.baseline_ready =\n    baseline.temperature.n >= MIN_SAMPLES;\n\nevent.temperature_mean =\n    baseline.temperature.mean;\n\nevent.temperature_std =\n    standardDeviation(baseline.temperature);\n\nevent.humidity_mean =\n    baseline.humidity.mean;\n\nevent.humidity_std =\n    standardDeviation(baseline.humidity);\n\n// Classify statistical anomaly\nif (event.statistical_anomaly) {\n\n    event.type = \"iot_statistical_anomaly\";\n    event.severity = \"high\";\n    event.category = \"Statistical Sensor Anomaly\";\n    event.alert = true;\n    event.statistical_status = \"anomaly\";\n\n}\nelse if (!ready) {\n\n    event.statistical_status = \"learning\";\n\n}\nelse {\n\n    event.statistical_status = \"normal\";\n}\n\nmsg.payload = event;\n\n// Display current learning or detection state\nnode.status({\n    fill: event.statistical_anomaly\n        ? \"red\"\n        : event.baseline_ready\n            ? \"green\"\n            : \"yellow\",\n\n    shape: \"dot\",\n\n    text: device + \" | \" +\n        (\n            event.statistical_anomaly\n                ? \"statistical anomaly\"\n                : !event.baseline_ready\n                    ? \"learning \" +\n                      event.baseline_samples +\n                      \"/\" + MIN_SAMPLES\n                    : \"baseline ready\"\n        )\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 1040,
+    "wires": [
+      [
+        "2fe84db85fe2d1bc",
+        "9f2d289c22a6178d"
+      ]
+    ]
+  },
+  {
+    "id": "2fe84db85fe2d1bc",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Statistical Anomaly Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 1040,
+    "wires": []
+  },
+  {
+    "id": "ea73551100428bf3",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Train Statistical Test Baseline",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 1180,
+    "wires": [
+      [
+        "d4f47fcb594154a5"
+      ]
+    ]
+  },
+  {
+    "id": "d4f47fcb594154a5",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Generate Statistical Training Data",
+    "func": "// Controlled synthetic statistical learning dataset\nconst samples = [\n    {temp: 27.8, hum: 60},\n    {temp: 28.1, hum: 61},\n    {temp: 28.4, hum: 62},\n    {temp: 28.7, hum: 63},\n    {temp: 29.0, hum: 64},\n    {temp: 28.9, hum: 63},\n    {temp: 28.6, hum: 62},\n    {temp: 28.3, hum: 61},\n    {temp: 28.0, hum: 60},\n    {temp: 28.2, hum: 62}\n];\n\nconst dataset = samples.concat(samples);\n\nconst messages = dataset.map((sample, index) => ({\n    topic: \"campus/sensor01/telemetry\",\n\n    payload: {\n        timestamp: new Date().toISOString(),\n        host: \"gw.grp3.lab\",\n        source: \"iot_telemetry\",\n        type: \"telemetry_received\",\n\n        device: \"sensor01\",\n        topic: \"campus/sensor01/telemetry\",\n\n        temperature: sample.temp,\n        humidity: sample.hum,\n\n        valid: true,\n        known_device: true,\n\n        severity: \"info\",\n        category: \"IoT Telemetry\",\n        alert: false,\n\n        sensor_anomaly: false,\n        rate_status: \"normal\",\n\n        test: true,\n        test_sequence: index + 1,\n\n        raw: JSON.stringify(sample)\n    }\n}));\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: \"20 training samples generated\"\n});\n\nreturn [messages];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 1140,
+    "wires": [
+      [
+        "4c18ea275f153070"
+      ]
+    ]
+  },
+  {
+    "id": "07dfa319c0c872bd",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Test Statistical Anomaly",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "campus/sensor01/telemetry",
+    "payload": "{\"temp\":45,\"hum\":62}",
+    "payloadType": "json",
+    "x": 120,
+    "y": 960,
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ]
+  },
+  {
+    "id": "00c8c120487b8b88",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Reset Live Statistical Baseline",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "reset_baseline",
+        "v": "live",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 1040,
+    "wires": [
+      [
+        "4c18ea275f153070"
+      ]
+    ]
+  },
+  {
+    "id": "8bf00f0e04f87f4f",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Reset Test Statistical Baseline",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "reset_baseline",
+        "v": "test",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 1120,
+    "wires": [
+      [
+        "4c18ea275f153070"
+      ]
+    ]
+  },
+  {
+    "id": "6e94d725d7a9ea17",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Correlate SSH Authentication Failures",
+    "func": "const event = msg.payload;\n\nif (!event || typeof event !== \"object\") {\n    return null;\n}\n\n// Monitor SSH authentication failures only\nconst failureTypes = [\n    \"ssh_fail\",\n    \"ssh_invalid_user\"\n];\n\nif (!failureTypes.includes(event.type)) {\n    return null;\n}\n\n// Require identifiable source IP\nconst ip = String(event.ip || \"\").trim();\n\nif (!ip || ip === \"unknown\" || ip === \"-\") {\n    node.warn(\"SSH failure without source IP\");\n    return null;\n}\n\n// Correlation configuration\nconst WINDOW_MS = 60000;\nconst FAILURE_THRESHOLD = 5;\n\nconst now = Date.now();\nconst isTest = event.test === true;\n\n// Separate synthetic and live counters\nconst contextKey = isTest\n    ? \"testSSHFailures\"\n    : \"sshFailures\";\n\nlet failures = context.get(contextKey) || {};\n\nconst host = String(event.host || \"unknown\");\nconst key = JSON.stringify([host, ip]);\n\n// Remove inactive entries\nfor (const id of Object.keys(failures)) {\n\n    if (now - failures[id].last_seen >= WINDOW_MS) {\n        delete failures[id];\n    }\n}\n\nlet state = failures[key] || {\n    timestamps: [],\n    alert_active: false,\n    last_seen: now\n};\n\n// Remove expired observations\nstate.timestamps = state.timestamps.filter(\n    ts => now - ts < WINDOW_MS\n);\n\n// Reset alert after the burst subsides\nif (state.timestamps.length < FAILURE_THRESHOLD) {\n    state.alert_active = false;\n}\n\n// Count the current failed authentication\nstate.timestamps.push(now);\nstate.last_seen = now;\n\nconst count = state.timestamps.length;\n\nevent.failure_count = count;\nevent.correlation_window_seconds = 60;\nevent.failure_threshold = FAILURE_THRESHOLD;\nevent.correlation_alert = false;\n\n// Generate a correlated security alert\nif (count >= FAILURE_THRESHOLD &&\n    !state.alert_active) {\n\n    event.original_type = event.type;\n    event.type = \"ssh_bruteforce\";\n    event.severity = \"high\";\n    event.category = \"SSH Brute Force Detection\";\n    event.alert = true;\n    event.correlation_alert = true;\n\n    state.alert_active = true;\n}\n\n// Save correlation state\nfailures[key] = state;\ncontext.set(contextKey, failures);\n\nmsg.payload = event;\n\nnode.status({\n    fill: count >= FAILURE_THRESHOLD\n        ? \"red\"\n        : \"yellow\",\n\n    shape: \"dot\",\n\n    text: ip + \" | \" +\n        count + \" failures/60s\"\n});\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 200,
+    "wires": [
+      [
+        "c477bc87567a215f",
+        "9f2d289c22a6178d"
+      ]
+    ]
+  },
+  {
+    "id": "c477bc87567a215f",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "SSH Correlation Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 690,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "3987e8223649f9a5",
+    "type": "inject",
+    "z": "f6f2187d.f17ca8",
+    "name": "Test SSH Brute Force",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 120,
+    "y": 40,
+    "wires": [
+      [
+        "ce69ee5d1f3c5d26"
+      ]
+    ]
+  },
+  {
+    "id": "ce69ee5d1f3c5d26",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Generate Test SSH Failures",
+    "func": "// Bounded synthetic SSH authentication test\nconst TEST_COUNT = 6;\nconst TEST_IP = \"192.0.2.50\";\n\nconst messages = [];\n\nfor (let i = 0; i < TEST_COUNT; i++) {\n\n    messages.push({\n        payload: {\n            ts: new Date().toISOString(),\n            host: \"lab7-test\",\n            source: \"ssh\",\n            type: \"ssh_fail\",\n            ip: TEST_IP,\n\n            raw: \"SIMULATED TEST - SSH authentication failure \" +\n                (i + 1),\n\n            test: true\n        },\n\n        test_sequence: i + 1\n    });\n}\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: \"6 synthetic SSH failures generated\"\n});\n\nreturn [messages];",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 40,
+    "wires": [
+      [
+        "608ac60f94bd9b87"
+      ]
+    ]
+  },
+  {
+    "id": "9f2d289c22a6178d",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Consolidate Security Events",
+    "func": "const event = msg.payload;\n\nif (!event ||\n    typeof event !== \"object\" ||\n    Array.isArray(event)) {\n\n    return null;\n}\n\n// Prevent duplicate forwarding of individual\n// SSH failures from the correlation branch.\nif (\n    event.correlation_alert === false &&\n    [\"ssh_fail\", \"ssh_invalid_user\"]\n        .includes(event.type)\n) {\n    return null;\n}\n\n// Validate severity\nconst allowedSeverities = [\n    \"info\",\n    \"low\",\n    \"medium\",\n    \"high\",\n    \"critical\"\n];\n\nconst severity =\n    allowedSeverities.includes(event.severity)\n        ? event.severity\n        : \"info\";\n\nconst isTest = event.test === true;\nconst isAlert = event.alert === true;\n\n// Generate a local event identifier\nlet sequence = context.get(\"eventSequence\") || 0;\n\nsequence += 1;\n\ncontext.set(\"eventSequence\", sequence);\n\n// Standardise security event structure\nconst securityEvent = {\n    ...event,\n\n    event_id:\n        \"LAB7-\" + Date.now() + \"-\" + sequence,\n\n    timestamp:\n        event.timestamp ||\n        new Date().toISOString(),\n\n    processed_at:\n        new Date().toISOString(),\n\n    host:\n        event.host || \"gw.grp3.lab\",\n\n    source:\n        event.source || \"system\",\n\n    type:\n        event.type || \"unknown_event\",\n\n    ip:\n        event.ip || \"unknown\",\n\n    device:\n        event.device || \"unknown\",\n\n    severity: severity,\n\n    category:\n        event.category || \"General Security Event\",\n\n    alert: isAlert,\n\n    test: isTest,\n\n    environment:\n        isTest ? \"synthetic\" : \"live\"\n};\n\n// Maintain separate event counters\nconst contextKey = isTest\n    ? \"testSecurityCounters\"\n    : \"liveSecurityCounters\";\n\nlet counters = context.get(contextKey) || {\n    total: 0,\n    alerts: 0,\n    info: 0,\n    low: 0,\n    medium: 0,\n    high: 0,\n    critical: 0\n};\n\ncounters.total += 1;\ncounters[severity] += 1;\n\nif (isAlert) {\n    counters.alerts += 1;\n}\n\ncontext.set(contextKey, counters);\n\n// Include current security counters\nsecurityEvent.security_counters = {\n    ...counters\n};\n\n// Prepare consolidated event\nmsg.payload = securityEvent;\n\n// Update Function node status\nnode.status({\n    fill: isAlert ? \"red\" : \"green\",\n    shape: \"dot\",\n\n    text:\n        securityEvent.environment +\n        \" | \" +\n        securityEvent.type +\n        \" | \" +\n        severity\n});\n\n// Output 1: all events\n// Output 2: alerts only\nreturn [\n    msg,\n\n    isAlert\n        ? {\n            ...msg,\n            payload: {\n                ...securityEvent\n            }\n        }\n        : null\n];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 380,
+    "y": 380,
+    "wires": [
+      [
+        "2659b7bd1a7993e4",
+        "667b8796f95ca0e6",
+        "ac31000000000001"
+      ],
+      [
+        "b06549cc8c835627"
+      ]
+    ]
+  },
+  {
+    "id": "2659b7bd1a7993e4",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "All Security Events",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 650,
+    "y": 360,
+    "wires": []
+  },
+  {
+    "id": "b06549cc8c835627",
+    "type": "debug",
+    "z": "f6f2187d.f17ca8",
+    "name": "Central Security Alerts",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 660,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "667b8796f95ca0e6",
+    "type": "function",
+    "z": "f6f2187d.f17ca8",
+    "name": "Route Security Evidence",
+    "func": "const event = msg.payload;\n\n// Validate consolidated security event\nif (!event ||\n    typeof event !== \"object\" ||\n    Array.isArray(event) ||\n    !event.event_id) {\n\n    node.warn(\"Invalid consolidated security event\");\n    return null;\n}\n\n// Persistent storage directory\nconst BASE_DIR = \"/data/security-evidence/\";\n\n// Convert event into one JSON Lines record\nconst record = JSON.stringify(event);\n\n// Prepare file write message\nfunction createRecord(filename) {\n\n    return {\n        filename: BASE_DIR + filename,\n        payload: record\n    };\n}\n\nconst isTest = event.test === true;\nconst isAlert = event.alert === true;\n\n// Separate synthetic events from live evidence\nif (isTest) {\n\n    node.status({\n        fill: \"blue\",\n        shape: \"dot\",\n        text: \"Synthetic | \" + event.type\n    });\n\n    return [\n        null,\n        null,\n        createRecord(\"synthetic-events.jsonl\")\n    ];\n}\n\n// Store all live security events\nconst liveEvent =\n    createRecord(\"security-events.jsonl\");\n\n// Store live alerts separately\nconst liveAlert = isAlert\n    ? createRecord(\"security-alerts.jsonl\")\n    : null;\n\nnode.status({\n    fill: isAlert ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: \"Live | \" + event.type\n});\n\nreturn [\n    liveEvent,\n    liveAlert,\n    null\n];",
+    "outputs": 3,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 370,
+    "y": 480,
+    "wires": [
+      [
+        "b31b2939f31e2ad0"
+      ],
+      [
+        "b8cbe9a79321a483"
+      ],
+      [
+        "790e8a41026a40a7"
+      ]
+    ]
+  },
+  {
+    "id": "b31b2939f31e2ad0",
+    "type": "file",
+    "z": "f6f2187d.f17ca8",
+    "name": "Store Live Security Events",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": true,
+    "createDir": false,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 640,
+    "y": 460,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b8cbe9a79321a483",
+    "type": "file",
+    "z": "f6f2187d.f17ca8",
+    "name": "Store Live Security Alerts",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": true,
+    "createDir": false,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 630,
+    "y": 500,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "790e8a41026a40a7",
+    "type": "file",
+    "z": "f6f2187d.f17ca8",
+    "name": "Store Synthetic Test Events",
+    "filename": "filename",
+    "filenameType": "msg",
+    "appendNewline": true,
+    "createDir": false,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 640,
+    "y": 540,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "91e7c42701e2da82",
+    "type": "link in",
+    "z": "1d5c2055086813d2",
+    "x": 170,
+    "y": 60,
+    "name": "Validated ESP32 readings",
+    "links": [
+      "ac31000000000003"
+    ],
+    "wires": [
+      [
+        "20c4e019399f112c",
+        "88422d01a592b4e6",
+        "959ca7e93a88bf52"
+      ]
+    ]
+  },
+  {
+    "id": "20c4e019399f112c",
+    "type": "ui-gauge",
+    "z": "1d5c2055086813d2",
+    "name": "",
+    "group": "9e779bc4edeac9b6",
+    "order": 2,
+    "value": "payload.gasValue",
+    "valueType": "msg",
+    "width": 6,
+    "height": 3,
+    "gtype": "gauge-half",
+    "gstyle": "needle",
+    "title": "MQ-2 • raw ADC",
+    "alwaysShowTitle": false,
+    "floatingTitlePosition": "top-left",
+    "units": "ADC",
+    "icon": "",
+    "prefix": "",
+    "suffix": "",
+    "segments": [
+      {
+        "from": "0",
+        "color": "#36cbb1",
+        "text": "",
+        "textType": "label"
+      },
+      {
+        "from": "1000",
+        "color": "#ff735c",
+        "text": "",
+        "textType": "label"
+      }
+    ],
+    "min": 0,
+    "max": "4095",
+    "sizeThickness": 16,
+    "sizeGap": 4,
+    "sizeKeyThickness": 8,
+    "styleRounded": true,
+    "styleGlow": false,
+    "className": "",
+    "x": 570,
+    "y": 40,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "959ca7e93a88bf52",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "ce06377a59928d07",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Last reported state",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload.status",
+    "valueType": "msg",
+    "x": 560,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "a7bdc82b2e8a5877",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "9e779bc4edeac9b6",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Flame Sensor",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload.flameText",
+    "valueType": "msg",
+    "x": 560,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "9c876ab1b8498646",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "e0ccdeee6dc8864f",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "LED Status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload.ledText",
+    "valueType": "msg",
+    "x": 550,
+    "y": 280,
+    "wires": []
+  },
+  {
+    "id": "83205d4c1ec19641",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "e0ccdeee6dc8864f",
+    "order": 3,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Buzzer Status",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload.buzzerText",
+    "valueType": "msg",
+    "x": 560,
+    "y": 340,
+    "wires": []
+  },
+  {
+    "id": "95de729527d5e096",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "e0ccdeee6dc8864f",
+    "order": 2,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Servo command",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload.servoText",
+    "valueType": "msg",
+    "x": 580,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "88422d01a592b4e6",
+    "type": "function",
+    "z": "1d5c2055086813d2",
+    "name": "Format Status",
+    "func": "const p=msg.payload;\np.ledText=p.ledState?'ON':'OFF';\np.buzzerText=p.buzzerState?'ON':'OFF';\np.servoText=p.servoState?'ROTATE / 1700 µs':'STOP / 1500 µs';\np.flameText=p.flameDetected?'IR DETECTED':'No IR trigger';\np.lastUpdated=new Date(p.processed_at).toLocaleString('en-GB',{timeZone:'Asia/Kuala_Lumpur'});\nmsg.topic='MQ-2';\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 220,
+    "y": 300,
+    "wires": [
+      [
+        "a7bdc82b2e8a5877",
+        "9c876ab1b8498646",
+        "83205d4c1ec19641",
+        "95de729527d5e096",
+        "870c1078236491e2",
+        "bee397bc50df67da",
+        "6e20834c6b6f493d"
+      ]
+    ]
+  },
+  {
+    "id": "870c1078236491e2",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "ce06377a59928d07",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Last physical sample (MYT)",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": false,
+    "className": "",
+    "value": "payload.lastUpdated",
+    "valueType": "msg",
+    "x": 550,
+    "y": 460,
+    "wires": []
+  },
+  {
+    "id": "bee397bc50df67da",
+    "type": "function",
+    "z": "1d5c2055086813d2",
+    "name": "Check Alert",
+    "func": "const s=msg.payload.status;\nconst previous=context.get('lastStatus');\ncontext.set('lastStatus',s);\nif (previous===s || s==='NORMAL') return null;\nreturn {payload:s+' • MQ-2 ADC '+msg.payload.gasValue};",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 520,
+    "wires": [
+      [
+        "3f521e261efe9efc"
+      ]
+    ]
+  },
+  {
+    "id": "3f521e261efe9efc",
+    "type": "ui-notification",
+    "z": "1d5c2055086813d2",
+    "ui": "e3903e7d900c8e58",
+    "position": "top center",
+    "colorDefault": false,
+    "color": "#fa0025",
+    "displayTime": "3",
+    "showCountdown": true,
+    "outputs": 1,
+    "allowDismiss": true,
+    "dismissText": "Close",
+    "allowConfirm": false,
+    "confirmText": "Confirm",
+    "showInput": false,
+    "inputType": "text",
+    "inputLabel": "",
+    "raw": false,
+    "className": "",
+    "name": "",
+    "x": 810,
+    "y": 520,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "6e20834c6b6f493d",
+    "type": "ui-chart",
+    "z": "1d5c2055086813d2",
+    "group": "9e84f8589626723b",
+    "name": "",
+    "label": "MQ-2 • last hour",
+    "order": 1,
+    "chartType": "line",
+    "category": "topic",
+    "categoryType": "msg",
+    "xAxisLabel": "",
+    "xAxisProperty": "",
+    "xAxisPropertyType": "timestamp",
+    "xAxisType": "time",
+    "xAxisFormat": "",
+    "xAxisFormatType": "auto",
+    "xmin": "",
+    "xmax": "",
+    "yAxisLabel": "Raw ADC",
+    "yAxisProperty": "payload.gasValue",
+    "yAxisPropertyType": "msg",
+    "ymin": "0",
+    "ymax": "4095",
+    "bins": 10,
+    "action": "append",
+    "stackSeries": false,
+    "pointShape": "circle",
+    "pointRadius": 1,
+    "showLegend": false,
+    "removeOlder": 1,
+    "removeOlderUnit": "3600",
+    "removeOlderPoints": "360",
+    "colors": [
+      "#36cbb1"
+    ],
+    "textColor": [
+      "#666666"
+    ],
+    "textColorDefault": true,
+    "gridColor": [
+      "#e5e5e5"
+    ],
+    "gridColorDefault": true,
+    "width": 12,
+    "height": 4,
+    "className": "",
+    "interpolation": "linear",
+    "x": 590,
+    "y": 580,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ac31000000000002",
+    "type": "ui-page",
+    "name": "Security monitoring",
+    "ui": "e3903e7d900c8e58",
+    "path": "/security",
+    "icon": "shield",
+    "layout": "grid",
+    "theme": "604f56517633428f",
+    "breakpoints": [
+      {
+        "name": "Default",
+        "px": 0,
+        "cols": 3
+      },
+      {
+        "name": "Tablet",
+        "px": 576,
+        "cols": 6
+      },
+      {
+        "name": "Small Desktop",
+        "px": 768,
+        "cols": 9
+      },
+      {
+        "name": "Desktop",
+        "px": 1024,
+        "cols": 12
+      }
+    ],
+    "tabs": [],
+    "untabbedGroups": "tabs",
+    "order": 2,
+    "className": "",
+    "visible": "true",
+    "disabled": "false"
+  },
+  {
+    "id": "ac31000000000003",
+    "z": "f6f2187d.f17ca8",
+    "type": "link out",
+    "x": 1080,
+    "y": 1340,
+    "name": "To fire safety widgets",
+    "wires": [],
+    "mode": "link",
+    "links": [
+      "91e7c42701e2da82"
+    ]
+  },
+  {
+    "id": "ac31000000000004",
+    "z": "f6f2187d.f17ca8",
+    "type": "inject",
+    "x": 170,
+    "y": 1340,
+    "name": "Refresh freshness every 5 s",
+    "wires": [
+      [
+        "ac31000000000001"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "once": true,
+    "onceDelay": 1,
+    "repeat": "5",
+    "crontab": "",
+    "payload": "",
+    "payloadType": "date",
+    "topic": ""
+  },
+  {
+    "id": "ac31000000000005",
+    "z": "f6f2187d.f17ca8",
+    "type": "inject",
+    "x": 155,
+    "y": 1260,
+    "name": "Test fire • synthetic only",
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "once": false,
+    "onceDelay": 1,
+    "repeat": "",
+    "crontab": "",
+    "payload": "{\"device\": \"fire-safety-esp32\", \"mode\": \"DEMONSTRATION\", \"test\": true, \"sequence\": 1, \"uptimeMs\": 500, \"gasValue\": 2500, \"threshold\": 1000, \"gasDetected\": true, \"flameDetected\": false, \"ledState\": true, \"buzzerState\": true, \"servoState\": false, \"status\": \"GAS WARNING\"}",
+    "payloadType": "json",
+    "topic": "campus/fire-safety-esp32/telemetry"
+  },
+  {
+    "id": "ac31000000000006",
+    "z": "f6f2187d.f17ca8",
+    "type": "link out",
+    "x": 1080,
+    "y": 1410,
+    "name": "To freshness indicator",
+    "wires": [],
+    "links": [
+      "ac31000000000007"
+    ],
+    "mode": "link"
+  },
+  {
+    "id": "ac31000000000007",
+    "type": "link in",
+    "x": 190,
+    "y": 160,
+    "z": "1d5c2055086813d2",
+    "name": "Telemetry health",
+    "links": [
+      "ac31000000000006"
+    ],
+    "wires": [
+      [
+        "ac31000000000008"
+      ]
+    ]
+  },
+  {
+    "id": "ac31000000000008",
+    "type": "ui-text",
+    "z": "1d5c2055086813d2",
+    "group": "ce06377a59928d07",
+    "order": 0,
+    "width": 0,
+    "height": 0,
+    "name": "",
+    "label": "Telemetry link",
+    "format": "{{msg.payload}}",
+    "layout": "row-spread",
+    "style": false,
+    "font": "",
+    "fontSize": 16,
+    "color": "#d7e7f7",
+    "wrapText": true,
+    "className": "",
+    "value": "payload",
+    "valueType": "msg",
+    "x": 560,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "ac31000000000001",
+    "z": "f6f2187d.f17ca8",
+    "type": "function",
+    "x": 580,
+    "y": 1340,
+    "name": "Dashboard • counters and freshness",
+    "wires": [
+      [
+        "ac31000000000010",
+        "ac31000000000011",
+        "ac31000000000012",
+        "ac31000000000013",
+        "ac31000000000014"
+      ],
+      [
+        "ac31000000000003"
+      ],
+      [
+        "ac31000000000006"
+      ]
+    ],
+    "outputs": 3,
+    "func": "// Compact, session-scoped counters. Never feed refresh ticks to evidence.\nconst e=msg.payload, now=Date.now();\nfunction empty(){return {events:0,alerts:0,high:0,auth:0,tls:0,acl:0,unknown:0,rate:0,sensor:0,invalid:0,warnings:0};}\nlet s=context.get('summary')||{live:empty(),test:empty(),recent:[],seen:{},start:now};\nlet physical=null;\nconst time=t=>new Date(t).toLocaleString('en-GB',{timeZone:'Asia/Kuala_Lumpur',hour12:false});\nif(e && e.event_id){\n    const c=e.test?s.test:s.live;\n    c.events++;\n    if(e.alert)c.alerts++;\n    if(e.alert && ['high','critical'].includes(e.severity)) c.high++;\n    if(['mqtt_auth_fail','mqtt_auth_failure','mqtt_connect_fail'].includes(e.type)) c.auth++;\n    if(e.type==='mqtt_tls_fail')c.tls++;\n    if(e.type==='mqtt_acl_deny')c.acl++;\n    if(e.type==='iot_unknown_device')c.unknown++;\n    if(e.rate_alert || e.type==='iot_rate_anomaly')c.rate++;\n    if(e.sensor_anomaly||e.statistical_anomaly)c.sensor++;\n    if(e.valid===false)c.invalid++;\n    if(e.safety_warning)c.warnings++;\n    if(e.source==='iot_telemetry' && e.valid && e.known_device && !e.test){\n        s.seen[e.device]=now;\n        if(e.profile==='fire' && e.mode==='PHYSICAL'){\n            s.last=now;\n            s.adc=e.gasValue;\n            s.status=e.status;\n            s.baseline=e.statistical_status||'excluded';\n            physical={topic:e.topic,payload:{...e}};\n            delete physical.payload.raw;\n        }\n    }\n    s.recent.unshift({id:e.event_id,time:time(now),origin:e.test?'TEST':'LIVE',\n       device:e.device==='unknown' ? e.source : e.device,\n       type:e.type,severity:e.severity,detail:e.issues?.length?e.issues.join(', '):e.status||e.category});\n    s.recent=s.recent.slice(0,10);\n    context.set('summary',s);\n}\nif(!context.get('summary'))context.set('summary',s);\nconst age=s.last?Math.floor((now-s.last)/1000):null;\nconst health=age===null?'Waiting for physical data':age>30?'STALE • check USB and MQTT':'Recent physical data';\nconst active=Object.values(s.seen).filter(t=>now-t<=30000).length;\nconst info={...s,health,age,active,since:time(s.start),fresh:age!==null&&age<=30};\nreturn [{payload:info},physical,{payload:health+(age===null?'':' / '+age+' s ago')}];",
+    "initialize": "context.set('summary',null);",
+    "finalize": "",
+    "timeout": 0,
+    "libs": [],
+    "noerr": 0
+  },
+  {
+    "id": "ac31000000000010",
+    "z": "f6f2187d.f17ca8",
+    "type": "ui-template",
+    "x": 1100,
+    "y": 1000,
+    "name": "Overview",
+    "wires": [
+      []
+    ],
+    "group": "f7cb3de6dd654634",
+    "page": "",
+    "ui": "",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template><div class=\"g3view\" v-if=\"msg && msg.payload\"><strong :class=\"msg.payload.fresh?'ok':'warn'\">ESP32 · {{ msg.payload.health }}</strong>\n<div>Last ADC {{ msg.payload.adc ?? '—' }} · {{ msg.payload.status || 'No sample' }} · Baseline {{ msg.payload.baseline || 'pending' }}</div>\n<small>Session since {{ msg.payload.since }} MYT · Active means valid, known telemetry within 30 s.</small></div></template><style>\n.g3view{font:14px/1.45 system-ui,sans-serif;color:#e9f2fb;padding:8px 6px}\n.g3view small,.g3view span{color:#afc4d9;font-size:13px}\n.g3view strong{font-size:18px;color:#48dfbf}\n.g3cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}\n.g3cards>div{background:#0b1929;padding:12px;border-radius:9px;border:1px solid #28425b}\n.g3cards b{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}\n.g3view table{width:100%;font-size:13px;border-collapse:collapse;text-align:left}\n.g3view td,.g3view th{padding:9px 6px;border-bottom:1px solid #314960;white-space:nowrap}\n.g3view th{color:#aac2da;font-weight:500}\n.g3view .warn{color:#ffb96f}.g3view .hot{color:#ff908a}.g3view .ok{color:#48dfbf}\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "ac31000000000011",
+    "z": "f6f2187d.f17ca8",
+    "type": "ui-template",
+    "x": 1100,
+    "y": 1060,
+    "name": "Security Summary",
+    "wires": [
+      []
+    ],
+    "group": "fbf71b1543ed90d5",
+    "page": "",
+    "ui": "",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template><div class=\"g3view\" v-if=\"msg && msg.payload\"><div class=\"g3cards\"><div><span>Live events</span><b>{{ msg.payload.live.events }}</b></div><div><span>Live alerts</span><b>{{ msg.payload.live.alerts }}</b></div><div><span>High + critical</span><b>{{ msg.payload.live.high }}</b></div><div><span>Active devices</span><b>{{ msg.payload.active }}</b></div><div><span>Test events</span><b>{{ msg.payload.test.events }}</b></div><div><span>Test alerts</span><b>{{ msg.payload.test.alerts }}</b></div></div></div></template><style>\n.g3view{font:14px/1.45 system-ui,sans-serif;color:#e9f2fb;padding:8px 6px}\n.g3view small,.g3view span{color:#afc4d9;font-size:13px}\n.g3view strong{font-size:18px;color:#48dfbf}\n.g3cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}\n.g3cards>div{background:#0b1929;padding:12px;border-radius:9px;border:1px solid #28425b}\n.g3cards b{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}\n.g3view table{width:100%;font-size:13px;border-collapse:collapse;text-align:left}\n.g3view td,.g3view th{padding:9px 6px;border-bottom:1px solid #314960;white-space:nowrap}\n.g3view th{color:#aac2da;font-weight:500}\n.g3view .warn{color:#ffb96f}.g3view .hot{color:#ff908a}.g3view .ok{color:#48dfbf}\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "ac31000000000012",
+    "z": "f6f2187d.f17ca8",
+    "type": "ui-template",
+    "x": 1100,
+    "y": 1120,
+    "name": "Live Security Monitoring",
+    "wires": [
+      []
+    ],
+    "group": "f751f00cf622495c",
+    "page": "",
+    "ui": "",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template><div class=\"g3view\" v-if=\"msg && msg.payload\"><div class=\"g3cards\"><div><span>MQTT auth failures</span><b>{{ msg.payload.live.auth }}</b></div><div><span>TLS failures</span><b>{{ msg.payload.live.tls }}</b></div><div><span>ACL denials</span><b>{{ msg.payload.live.acl }}</b></div><div><span>Unknown device</span><b>{{ msg.payload.live.unknown }}</b></div><div><span>Rate alerts</span><b>{{ msg.payload.live.rate }}</b></div><div><span>Sensor anomalies</span><b>{{ msg.payload.live.sensor }}</b></div><div><span>Invalid readings</span><b>{{ msg.payload.live.invalid }}</b></div><div><span>Safety warnings</span><b>{{ msg.payload.live.warnings }}</b></div></div></div></template><style>\n.g3view{font:14px/1.45 system-ui,sans-serif;color:#e9f2fb;padding:8px 6px}\n.g3view small,.g3view span{color:#afc4d9;font-size:13px}\n.g3view strong{font-size:18px;color:#48dfbf}\n.g3cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}\n.g3cards>div{background:#0b1929;padding:12px;border-radius:9px;border:1px solid #28425b}\n.g3cards b{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}\n.g3view table{width:100%;font-size:13px;border-collapse:collapse;text-align:left}\n.g3view td,.g3view th{padding:9px 6px;border-bottom:1px solid #314960;white-space:nowrap}\n.g3view th{color:#aac2da;font-weight:500}\n.g3view .warn{color:#ffb96f}.g3view .hot{color:#ff908a}.g3view .ok{color:#48dfbf}\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "ac31000000000013",
+    "z": "f6f2187d.f17ca8",
+    "type": "ui-template",
+    "x": 1100,
+    "y": 1180,
+    "name": "Synthetic Test Monitoring",
+    "wires": [
+      []
+    ],
+    "group": "efad706746ef49f7",
+    "page": "",
+    "ui": "",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template><div class=\"g3view\" v-if=\"msg && msg.payload\"><div class=\"g3cards\"><div><span>MQTT auth failures</span><b>{{ msg.payload.test.auth }}</b></div><div><span>TLS failures</span><b>{{ msg.payload.test.tls }}</b></div><div><span>ACL denials</span><b>{{ msg.payload.test.acl }}</b></div><div><span>Unknown device</span><b>{{ msg.payload.test.unknown }}</b></div><div><span>Rate alerts</span><b>{{ msg.payload.test.rate }}</b></div><div><span>Sensor anomalies</span><b>{{ msg.payload.test.sensor }}</b></div><div><span>Invalid readings</span><b>{{ msg.payload.test.invalid }}</b></div><div><span>Safety warnings</span><b>{{ msg.payload.test.warnings }}</b></div></div></div></template><style>\n.g3view{font:14px/1.45 system-ui,sans-serif;color:#e9f2fb;padding:8px 6px}\n.g3view small,.g3view span{color:#afc4d9;font-size:13px}\n.g3view strong{font-size:18px;color:#48dfbf}\n.g3cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}\n.g3cards>div{background:#0b1929;padding:12px;border-radius:9px;border:1px solid #28425b}\n.g3cards b{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}\n.g3view table{width:100%;font-size:13px;border-collapse:collapse;text-align:left}\n.g3view td,.g3view th{padding:9px 6px;border-bottom:1px solid #314960;white-space:nowrap}\n.g3view th{color:#aac2da;font-weight:500}\n.g3view .warn{color:#ffb96f}.g3view .hot{color:#ff908a}.g3view .ok{color:#48dfbf}\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "ac31000000000014",
+    "z": "f6f2187d.f17ca8",
+    "type": "ui-template",
+    "x": 1100,
+    "y": 1240,
+    "name": "Recent Events",
+    "wires": [
+      []
+    ],
+    "group": "6361ac26060747f3",
+    "page": "",
+    "ui": "",
+    "order": 1,
+    "width": 0,
+    "height": 0,
+    "head": "",
+    "format": "<template><div class=\"g3view\" v-if=\"msg && msg.payload\"><div style=\"overflow:auto\"><table><thead><tr><th>Received · MYT</th><th>Stream</th><th>Device / source</th><th>Event</th><th>Severity</th><th>Details</th></tr></thead>\n<tbody><tr v-for=\"r in msg.payload.recent\" :key=\"r.id\"><td>{{ r.time }}</td><td :class=\"r.origin==='LIVE'?'ok':'warn'\">{{ r.origin }}</td><td>{{ r.device }}</td><td>{{ r.type }}</td><td :class=\"['critical','high'].includes(r.severity)?'hot':''\">{{ r.severity }}</td><td>{{ r.detail }}</td></tr></tbody></table></div>\n<small v-if=\"!msg.payload.recent.length\">Waiting for the first consolidated event.</small></div></template><style>\n.g3view{font:14px/1.45 system-ui,sans-serif;color:#e9f2fb;padding:8px 6px}\n.g3view small,.g3view span{color:#afc4d9;font-size:13px}\n.g3view strong{font-size:18px;color:#48dfbf}\n.g3cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}\n.g3cards>div{background:#0b1929;padding:12px;border-radius:9px;border:1px solid #28425b}\n.g3cards b{display:block;font-size:24px;line-height:1.4;font-variant-numeric:tabular-nums}\n.g3view table{width:100%;font-size:13px;border-collapse:collapse;text-align:left}\n.g3view td,.g3view th{padding:9px 6px;border-bottom:1px solid #314960;white-space:nowrap}\n.g3view th{color:#aac2da;font-weight:500}\n.g3view .warn{color:#ffb96f}.g3view .hot{color:#ff908a}.g3view .ok{color:#48dfbf}\n</style>",
+    "storeOutMessages": false,
+    "passthru": false,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": ""
+  },
+  {
+    "id": "bfc0000000000010",
+    "z": "f6f2187d.f17ca8",
+    "type": "inject",
+    "x": 175,
+    "y": 1480,
+    "name": "ST10 - Invalid MQ2 ADC",
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "once": false,
+    "onceDelay": 1,
+    "repeat": "",
+    "crontab": "",
+    "payload": "{\"device\": \"fire-safety-esp32\", \"mode\": \"DEMONSTRATION\", \"test\": true, \"sequence\": 10, \"uptimeMs\": 5000, \"gasValue\": 4096, \"threshold\": 1000, \"gasDetected\": true, \"flameDetected\": false, \"ledState\": true, \"buzzerState\": true, \"servoState\": false, \"status\": \"GAS WARNING\"}",
+    "payloadType": "json",
+    "topic": "campus/fire-safety-esp32/telemetry"
+  },
+  {
+    "id": "bfc0000000000011",
+    "z": "f6f2187d.f17ca8",
+    "type": "inject",
+    "x": 175,
+    "y": 1540,
+    "name": "ST11 - Inconsistent actuator state",
+    "wires": [
+      [
+        "6a5245afd8c8a8b7"
+      ]
+    ],
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      },
+      {
+        "p": "test",
+        "v": "true",
+        "vt": "bool"
+      }
+    ],
+    "once": false,
+    "onceDelay": 1,
+    "repeat": "",
+    "crontab": "",
+    "payload": "{\"device\": \"fire-safety-esp32\", \"mode\": \"DEMONSTRATION\", \"test\": true, \"sequence\": 11, \"uptimeMs\": 5500, \"gasValue\": 500, \"threshold\": 1000, \"gasDetected\": false, \"flameDetected\": true, \"ledState\": false, \"buzzerState\": false, \"servoState\": false, \"status\": \"INFRARED WARNING\"}",
+    "payloadType": "json",
+    "topic": "campus/fire-safety-esp32/telemetry"
+  }
+]

@@ -1,0 +1,10 @@
+# Reference for a dedicated lab broker. Do not duplicate an existing listener.
+listener 8883
+cafile /etc/mosquitto/certs/ca.crt
+crlfile /etc/mosquitto/certs/ca.crl
+certfile /etc/mosquitto/certs/server.crt
+keyfile /etc/mosquitto/certs/server.key
+require_certificate true
+use_identity_as_username true
+allow_anonymous false
+acl_file /etc/mosquitto/acl
